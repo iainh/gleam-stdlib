@@ -1031,10 +1031,12 @@ pub fn optionally_at_no_path_error_test() {
 
 @external(erlang, "maps", "from_list")
 @external(javascript, "../../gleam_stdlib_test_ffi.mjs", "object")
+@external(cranelift, "runtime_cranelift", "make_object")
 fn make_object(items: List(#(String, t))) -> Dynamic
 
 @external(erlang, "maps", "from_list")
 @external(javascript, "../../gleam_stdlib_test_ffi.mjs", "map")
+@external(cranelift, "runtime_cranelift", "make_map")
 fn make_map(items: List(#(String, t))) -> Dynamic
 
 pub fn js_object_test() {

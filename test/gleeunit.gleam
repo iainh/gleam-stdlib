@@ -10,11 +10,13 @@ import gleam/string
 ///
 /// A test that panics is considered a failure.
 ///
+@external(cranelift, "runtime_cranelift", "gleeunit_main")
 pub fn main() -> Nil {
   do_main()
 }
 
 @external(javascript, "./gleeunit_ffi.mjs", "main")
+@external(cranelift, "runtime_cranelift", "gleeunit_do_main")
 fn do_main() -> Nil {
   let options = [Verbose, NoTty, Report(#(GleeunitProgress, [Colored(True)]))]
 
@@ -32,6 +34,7 @@ fn do_main() -> Nil {
 }
 
 @external(erlang, "erlang", "halt")
+@external(cranelift, "runtime_cranelift", "unsupported_one_arity")
 fn halt(a: Int) -> Nil
 
 fn gleam_to_erlang_module_name(path: String) -> String {
@@ -51,6 +54,7 @@ fn gleam_to_erlang_module_name(path: String) -> String {
 }
 
 @external(erlang, "gleeunit_ffi", "find_files")
+@external(cranelift, "runtime_cranelift", "unsupported_two_arity")
 fn find_files(matching matching: String, in in: String) -> List(String)
 
 type Atom
@@ -60,6 +64,7 @@ type Encoding {
 }
 
 @external(erlang, "erlang", "binary_to_atom")
+@external(cranelift, "runtime_cranelift", "unsupported_two_arity")
 fn dangerously_convert_string_to_atom(a: String, b: Encoding) -> Atom
 
 type ReportModuleName {
@@ -77,4 +82,5 @@ type EunitOption {
 }
 
 @external(erlang, "gleeunit_ffi", "run_eunit")
+@external(cranelift, "runtime_cranelift", "unsupported_two_arity")
 fn run_eunit(a: List(Atom), b: List(EunitOption)) -> Result(Nil, a)

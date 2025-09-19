@@ -514,10 +514,12 @@ fn parse_fragment(rest: String, pieces: Uri) -> Result(Uri, Nil) {
 // `fold_codeunits`-style loop and a state machine.
 @external(erlang, "gleam_stdlib", "string_pop_codeunit")
 @external(javascript, "../gleam_stdlib.mjs", "pop_codeunit")
+@external(cranelift, "runtime_cranelift", "string_pop_codeunit")
 fn pop_codeunit(str: String) -> #(Int, String)
 
 @external(erlang, "binary", "part")
 @external(javascript, "../gleam_stdlib.mjs", "string_codeunit_slice")
+@external(cranelift, "runtime_cranelift", "string_codeunit_slice")
 fn codeunit_slice(str: String, at_index from: Int, length length: Int) -> String
 
 /// Parses an urlencoded query string into a list of key value pairs.
@@ -534,6 +536,7 @@ fn codeunit_slice(str: String, at_index from: Int, length length: Int) -> String
 ///
 @external(erlang, "gleam_stdlib", "parse_query")
 @external(javascript, "../gleam_stdlib.mjs", "parse_query")
+@external(cranelift, "runtime_cranelift", "parse_query")
 pub fn parse_query(query: String) -> Result(List(#(String, String)), Nil)
 
 /// Encodes a list of key value pairs as a URI query string.
@@ -570,6 +573,7 @@ fn query_pair(pair: #(String, String)) -> StringTree {
 ///
 @external(erlang, "gleam_stdlib", "percent_encode")
 @external(javascript, "../gleam_stdlib.mjs", "percent_encode")
+@external(cranelift, "runtime_cranelift", "percent_encode")
 pub fn percent_encode(value: String) -> String
 
 /// Decodes a percent encoded string.
@@ -583,6 +587,7 @@ pub fn percent_encode(value: String) -> String
 ///
 @external(erlang, "gleam_stdlib", "percent_decode")
 @external(javascript, "../gleam_stdlib.mjs", "percent_decode")
+@external(cranelift, "runtime_cranelift", "percent_decode")
 pub fn percent_decode(value: String) -> Result(String, Nil)
 
 /// Splits the path section of a URI into it's constituent segments.

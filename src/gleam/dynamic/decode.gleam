@@ -434,6 +434,7 @@ fn index(
 
 @external(erlang, "gleam_stdlib", "index")
 @external(javascript, "../../gleam_stdlib.mjs", "index")
+@external(cranelift, "runtime_cranelift", "index")
 fn bare_index(data: Dynamic, key: anything) -> Result(Option(Dynamic), String)
 
 fn push_path(
@@ -1060,8 +1061,10 @@ pub fn recursive(inner: fn() -> Decoder(a)) -> Decoder(a) {
 
 @external(erlang, "gleam_stdlib", "identity")
 @external(javascript, "../../gleam_stdlib.mjs", "identity")
+@external(cranelift, "runtime_cranelift", "identity")
 fn cast(a: anything) -> Dynamic
 
 @external(erlang, "gleam_stdlib", "is_null")
 @external(javascript, "../../gleam_stdlib.mjs", "is_null")
+@external(cranelift, "runtime_cranelift", "is_null")
 fn is_null(a: Dynamic) -> Bool

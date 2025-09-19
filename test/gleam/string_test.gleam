@@ -1093,11 +1093,14 @@ import gleam/dynamic.{type Dynamic}
 
 @target(erlang)
 @external(erlang, "erlang", "self")
+@external(cranelift, "runtime_cranelift", "unsupported_zero_arity")
 fn create_erlang_pid() -> String
 
 @target(erlang)
 @external(erlang, "erlang", "make_ref")
+@external(cranelift, "runtime_cranelift", "unsupported_zero_arity")
 fn create_erlang_reference() -> String
+
 
 @target(erlang)
 pub fn target_inspect_test() {
@@ -1178,15 +1181,19 @@ pub fn improper_list_inspect_test() {
 // Warning: The type of this function is incorrect
 @target(erlang)
 @external(erlang, "gleam_stdlib_test_ffi", "improper_list_append")
+@external(cranelift, "runtime_cranelift", "unsupported_three_arity")
 fn improper_list_append(
   a: item_a,
   b: item_b,
   c: improper_tail,
 ) -> List(anything)
 
+
 @target(erlang)
 @external(erlang, "erlang", "binary_to_atom")
+@external(cranelift, "runtime_cranelift", "unsupported_one_arity")
 fn string_to_erlang_atom(a: String) -> Dynamic
+
 
 @target(erlang)
 pub fn inspect_erlang_atom_is_valid_in_gleam_test() {
