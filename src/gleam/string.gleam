@@ -4,7 +4,7 @@
 import gleam/list
 import gleam/option.{type Option, None, Some}
 import gleam/order
-import gleam/string_tree
+import gleam/string_tree.{type StringTree}
 
 /// Determines if a `String` is empty.
 ///
@@ -870,9 +870,13 @@ pub fn capitalise(string: String) -> String {
 ///
 pub fn inspect(term: anything) -> String {
   term
-  |> string_tree.inspect
+  |> do_inspect
   |> string_tree.to_string
 }
+
+@external(erlang, "gleam_stdlib", "inspect")
+@external(javascript, "../gleam_stdlib.mjs", "inspect")
+fn do_inspect(term: anything) -> StringTree
 
 /// Returns the number of bytes in a `String`.
 ///
