@@ -876,6 +876,7 @@ pub fn inspect(term: anything) -> String {
 
 @external(erlang, "gleam_stdlib", "inspect")
 @external(javascript, "../gleam_stdlib.mjs", "inspect")
+@external(cranelift, "runtime_cranelift", "inspect")
 fn do_inspect(term: anything) -> StringTree
 
 /// Returns the number of bytes in a `String`.
